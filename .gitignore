@@ -13,6 +13,7 @@ app.db
 
 # Source PDFs: remove this line if you want to commit small public PDFs
 docs/*.pdf
+docs/originals/*
 
 # OS / editor
 .DS_Store

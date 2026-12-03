@@ -28,7 +28,9 @@ def main():
         line = f'{"HIT " if hit else "MISS"} {c["question"][:60]}'
         if e2e:
             r = run_agent(c["question"])
-            ok = c["expected_keyword"].lower() in r["answer"].lower()
+            kws = c["expected_keyword"]
+            kws = [kws] if isinstance(kws, str) else kws
+            ok = any(k.lower() in r["answer"].lower() for k in kws)
             correct += ok
             lat += r["latency_s"]
             cost += r["cost_usd"]

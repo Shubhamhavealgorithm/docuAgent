@@ -1,0 +1,22 @@
+HIT  Green America was previously known as? | answer OK  | 13.59s | $0.0
+HIT  The number one complaint among Tempur-Pedic owners was | answer BAD | 18.64s | $0.0
+HIT  What material is used in Essentia's VOC-free fire retardant? | answer OK  | 7.74s | $0.0
+HIT  What does ILD stand for when measuring memory foam firmness? | answer OK  | 18.48s | $0.0
+HIT  How many kilograms of desi cow dung are required to prepare  | answer OK  | 1.63s | $0.0
+HIT  What is the definition of Whapasa in natural farming? | answer BAD | 6.98s | $0.0
+HIT  In which year was the Two Days Training Module on Natural Fa | answer OK  | 13.16s | $0.0
+HIT  What is the monthly cow maintenance subsidy provided under S | answer OK  | 9.01s | $0.0
+HIT  What is the working paper number of Bronwyn H. Hall's Januar | answer BAD | 38.0s | $0.0
+HIT  Approximately how many U.S. industrial corporations are incl | answer BAD | 6.4s | $0.0
+HIT  What annual depreciation rate was assumed to construct the R | answer OK  | 8.98s | $0.0
+HIT  How is Tobin's Q defined in the introduction of Bronwyn H. H | answer OK  | 7.68s | $0.0
+HIT  In which city and year was the AERA Annual Meeting held wher | answer OK  | 13.4s | $0.0
+HIT  What are the three components of Halliday's model used to an | answer OK  | 11.8s | $0.0
+HIT  What was the name of the low socioeconomic girls' school obs | answer OK  | 4.09s | $0.0
+HIT  What is the required tractor power take-off (PTO) speed in r | answer OK  | 2.7s | $0.0
+HIT  How many meters is the mandatory safety radius around the Fi | answer OK  | 2.28s | $0.0
+MISS Which two documents discuss agricultural fertilizers—one cov | answer OK  | 11.73s | $0.0
+
+Retrieval hit@4: 17/18 = 94%
+Answer accuracy: 14/18 = 78%
+Avg latency: 10.90s | Avg cost/query: $0.00000

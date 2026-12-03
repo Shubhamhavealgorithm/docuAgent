@@ -41,22 +41,22 @@
   },
   {
     "question": "What is the working paper number of Bronwyn H. Hall's January 1993 UC Berkeley paper on Tobin's Q?",
-    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_source": "BHH93-ocr.pdf",
     "expected_keyword": "93-207"
   },
   {
     "question": "Approximately how many U.S. industrial corporations are included in the panel dataset of Bronwyn Hall's study?",
-    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_source": "BHH93-ocr.pdf",
     "expected_keyword": "2500"
   },
   {
     "question": "What annual depreciation rate was assumed to construct the R&D stock variable from past R&D expenditures?",
-    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_source": "BHH93-ocr.pdf",
     "expected_keyword": "15"
   },
   {
     "question": "How is Tobin's Q defined in the introduction of Bronwyn H. Hall's paper?",
-    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_source": "BHH93-ocr.pdf",
     "expected_keyword": "market value and book value"
   },
   {
