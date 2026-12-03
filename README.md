@@ -36,4 +36,4 @@ Evaluated on an 18-question hand-written test set (`eval_set.json`) using Gemini
 | Avg cost per query | $0.00 (free tier) |
 
 ## UI
-![alt text](image.png)
+![DocuAgent](image.png)
