@@ -34,3 +34,6 @@ Evaluated on an 18-question hand-written test set (`eval_set.json`) using Gemini
 | Answer accuracy | 61% (11/18) |
 | Avg latency | ~7.05s |
 | Avg cost per query | $0.00 (free tier) |
+
+## UI
+![alt text](image.png)
