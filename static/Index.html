@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocuAgent – Chat with your documents</title>
+<style>
+:root{--bg:#f6f7fb;--panel:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--acc:#4f46e5;--acc2:#eef2ff;--accT:#4338ca;--err:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--panel:#121935;--text:#e8ecf8;--muted:#8d98b8;--line:#232c52;--acc:#6366f1;--acc2:#1b2150;--accT:#a5b4fc}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.app{display:flex;height:100dvh}
+.side{width:300px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.sub{color:var(--muted);font-size:12.5px;margin-top:-8px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{opacity:.9}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.docs{list-style:none;margin:0;padding:0;flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.docs li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;font-size:13.5px;background:var(--bg)}
+.docs li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docs li small{color:var(--muted)}.docs .x{border:0;background:none;color:var(--muted);font-size:15px;padding:0 2px}.docs .x:hover{color:var(--err)}
+.none{color:var(--muted);font-size:13px;padding:6px 2px}
+.meter{background:var(--bg);border-radius:12px;padding:12px;font-size:12.5px}
+.meter div.r{display:flex;justify-content:space-between}.track{height:6px;border-radius:9px;background:var(--line);margin:8px 0}.fill{height:100%;border-radius:9px;background:var(--acc);width:0;transition:width .3s}
+.meter p{margin:0;color:var(--muted)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top b{flex:1}.menu{display:none}
+.chat{flex:1;overflow:auto;padding:24px 16px}.msgs{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hero{text-align:center;margin-top:8vh}.hero .ic{font-size:44px}.hero h1{margin:10px 0 4px;font-size:22px}.hero p{color:var(--muted);margin:0 0 18px}
+.drop{max-width:440px;margin:0 auto;border:2px dashed var(--line);border-radius:16px;padding:26px 18px;background:var(--panel)}
+.drop small{display:block;margin-top:10px;color:var(--muted)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13.5px}.chip:hover{border-color:var(--acc)}
+.u{align-self:flex-end;max-width:85%;background:var(--acc);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;white-space:pre-wrap}
+.a{align-self:flex-start;max-width:92%;background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:16px 16px 16px 4px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.src span{background:var(--acc2);color:var(--accT);font-size:12px;padding:3px 9px;border-radius:7px}
+.meta{display:flex;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}.meta button{border:0;background:none;color:var(--muted);padding:0}.meta button:hover{color:var(--acc)}
+.typing span{animation:b 1s infinite;color:var(--muted)}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}@keyframes b{50%{opacity:.2}}
+.composer{border-top:1px solid var(--line);background:var(--panel);padding:10px 16px 14px}
+.inner{max-width:780px;margin:0 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.chips span{flex:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--acc2);color:var(--accT);font-size:12px;padding:3px 10px;border-radius:999px}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row textarea{flex:1;resize:none;max-height:160px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px;outline:none}.row textarea:focus{border-color:var(--acc)}
+.icon{width:44px;height:44px;border-radius:12px;font-size:18px;padding:0}
+.send{height:44px;padding:0 20px}.send:disabled{opacity:.4;cursor:default}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--err);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;display:none;z-index:50;max-width:90vw}
+.overlay{position:fixed;inset:0;background:rgba(79,70,229,.88);color:#fff;display:none;place-items:center;font-size:22px;font-weight:700;z-index:60}
+.scrim{display:none}
+@media(max-width:820px){
+ .side{position:fixed;z-index:30;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .2s}
+ .side.open{transform:none}.scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+ .menu{display:inline-block}.hero{margin-top:3vh}
+}
+.up{margin:10px 16px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13.5px}
+.up .uh{display:flex;justify-content:space-between;gap:10px}.up .uh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up .st{font-weight:600;color:var(--muted);flex:none}
+.pt{height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.pb{height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .15s}
+.pb.ind{width:40%;animation:slide 1.2s infinite ease-in-out}@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+.up.ok .st{color:#16a34a}.up.ok .pb{width:100%;animation:none;margin:0}.up.bad{border-color:var(--err);cursor:pointer}.up.bad .st{color:var(--err)}.up.bad .pt{display:none}
+.chips span{display:inline-flex;align-items:center;gap:6px}
+.chips span em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chips .rm{border:0;background:none;color:inherit;opacity:.6;padding:0;font-size:14px;line-height:1}
+.chips .rm:hover{opacity:1;color:var(--err)}
+.chips span.off{background:transparent;border:1px dashed var(--line);color:var(--muted);cursor:pointer}
+.chips span.off:hover{border-color:var(--acc);color:var(--accT)}
+.docs li input{accent-color:var(--acc);flex:none;cursor:pointer}
+</style></head>
+<body>
+<div class="app">
+ <div class="scrim" id="scrim"></div>
+ <aside class="side" id="side">
+  <div class="brand"><div class="logo">D</div>DocuAgent</div>
+  <div class="sub">Ask questions. Get cited answers from your PDFs.</div>
+  <button class="btn pri" data-upload>＋ Upload PDF</button>
+  <div class="label">Your documents</div>
+  <ul class="docs" id="docs"></ul>
+  <div class="meter"><div class="r"><span>Questions today</span><b id="usage">–</b></div><div class="track"><div class="fill" id="bar"></div></div><p>Documents are private to this browser.</p></div>
+ </aside>
+ <div class="main">
+  <header class="top"><button class="btn menu" id="menu">☰ Docs</button><b>DocuAgent</b><button class="btn" data-upload>＋ Upload PDF</button></header>
+  <div id="uploads"></div>
+  <section class="chat" id="chat"><div class="msgs" id="msgs"></div></section>
+  <footer class="composer"><div class="inner">
+   <div class="chips" id="chips"></div>
+   <div class="row">
+    <button class="btn icon" data-upload title="Upload PDF" aria-label="Upload PDF">📎</button>
+    <textarea id="q" rows="1" maxlength="1000" placeholder="Ask about your documents…"></textarea>
+    <button class="btn pri send" id="send">Send</button>
+   </div>
+  </div></footer>
+ </div>
+</div>
+<input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+<div class="overlay" id="overlay">Drop PDFs to upload</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const ws=localStorage.ws||(localStorage.ws=crypto.randomUUID());
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+let docs=[],busy=false,started=false;
+
+async function api(p,o={}){
+  const r=await fetch('/api'+p,{...o,headers:{'X-Workspace':ws,...(o.headers||{})}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.detail||'Request failed');return d}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4500)}
+function drawer(open){$('#side').classList.toggle('open',open);$('#scrim').classList.toggle('open',open)}
+$('#menu').onclick=()=>drawer(true);$('#scrim').onclick=()=>drawer(false);
+function add(html,cls){const d=document.createElement('div');d.className=cls||'';d.innerHTML=html;$('#msgs').append(d);$('#chat').scrollTop=1e9;return d}
+
+function hero(){
+  $('#msgs').innerHTML='';
+  if(!docs.length){
+    add(`<div class="hero"><div class="ic">📄</div><h1>Upload a PDF to get started</h1><p>Contracts, circulars, manuals, reports. Every answer comes with page citations.</p>
+    <div class="drop"><button class="btn pri" data-upload>Choose PDF files</button><small>or drag and drop anywhere · max 10 MB · up to 5 files</small></div></div>`)}
+  else{
+    add(`<div class="hero"><div class="ic">💬</div><h1>What would you like to know?</h1><p>Ask anything about your ${docs.length} document${docs.length>1?'s':''}.</p>
+    <div class="sugg">${['Summarize the key points','What deadlines or obligations are mentioned?','List the main risks or exceptions'].map(t=>`<button class="chip">${t}</button>`).join('')}</div></div>`);
+    $$('.chip').forEach(b=>b.onclick=()=>ask(b.textContent))}
+  bindUpload()}
+
+function renderDocs(){
+  $('#docs').innerHTML=docs.map(d=>`<li><span title="${esc(d.name)}">📄 ${esc(d.name)}</span><small>${d.chunks} chunks</small><button class="x" data-n="${esc(d.name)}" aria-label="Delete">✕</button></li>`).join('')||'<li class="none">No documents yet</li>';
+  $('#chips').innerHTML=docs.map(d=>`<span title="${esc(d.name)}"><em>📄 ${esc(d.name)}</em><button class="rm" data-n="${esc(d.name)}" aria-label="Remove ${esc(d.name)}" title="Remove">✕</button></span>`).join('');
+  $$('.x,.rm').forEach(b=>b.onclick=async()=>{try{await api('/docs/'+encodeURIComponent(b.dataset.n),{method:'DELETE'});await loadDocs()}catch(e){toast(e.message)}})}
+let sel=new Set(),known=new Set();
+function renderDocs(){
+  $('#docs').innerHTML=docs.map(d=>`<li><input type="checkbox" class="sel" data-n="${esc(d.name)}" ${sel.has(d.name)?'checked':''} title="Use this document in answers"><span title="${esc(d.name)}">📄 ${esc(d.name)}</span><small>${d.chunks} chunks</small><button class="x" data-n="${esc(d.name)}" aria-label="Delete" title="Delete from library">✕</button></li>`).join('')||'<li class="none">No documents yet</li>';
+  $('#chips').innerHTML=docs.map(d=>sel.has(d.name)
+    ?`<span title="${esc(d.name)}"><em>📄 ${esc(d.name)}</em><button class="rm" data-n="${esc(d.name)}" aria-label="Deselect" title="Stop using this document">✕</button></span>`
+    :`<span class="off" data-n="${esc(d.name)}" title="Click to use this document again"><em>＋ ${esc(d.name)}</em></span>`).join('');
+  $$('.x').forEach(b=>b.onclick=async()=>{try{await api('/docs/'+encodeURIComponent(b.dataset.n),{method:'DELETE'});await loadDocs()}catch(e){toast(e.message)}});
+  $$('.rm').forEach(b=>b.onclick=()=>{sel.delete(b.dataset.n);renderDocs()});
+  $$('.chips .off').forEach(s=>s.onclick=()=>{sel.add(s.dataset.n);renderDocs()});
+  $$('.sel').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.n):sel.delete(c.dataset.n);renderDocs()})}
+async function loadDocs(){
+  docs=await api('/docs');
+  const names=new Set(docs.map(d=>d.name));
+  docs.forEach(d=>{if(!known.has(d.name))sel.add(d.name)});
+  [...sel].forEach(n=>{if(!names.has(n))sel.delete(n)});
+  known=names;renderDocs();if(!started)hero()}
+async function usage(r){
+  const u=r!=null?{remaining:r,limit:20}:await api('/usage');const used=u.limit-u.remaining;
+  $('#usage').textContent=used+' / '+u.limit;$('#bar').style.width=used/u.limit*100+'%'}
+
+function bindUpload(){$$('[data-upload]').forEach(b=>b.onclick=()=>{drawer(false);$('#file').click()})}
+function card(name){const d=document.createElement('div');d.className='up';
+  d.innerHTML=`<div class="uh"><span>📄 ${esc(name)}</span><b class="st">Waiting…</b></div><div class="pt"><div class="pb"></div></div>`;$('#uploads').append(d);return d}
+function xhrUpload(f,li){return new Promise((res,rej)=>{
+  const x=new XMLHttpRequest(),fd=new FormData(),st=li.querySelector('.st'),bar=li.querySelector('.pb');let tm,t0;
+  fd.append('file',f);x.open('POST','/api/docs');x.setRequestHeader('X-Workspace',ws);
+  x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);bar.style.width=p+'%';st.textContent='Uploading '+p+'%'}};
+  x.upload.onload=()=>{t0=Date.now();bar.classList.add('ind');st.textContent='Indexing… 0s';
+    tm=setInterval(()=>st.textContent='Indexing… '+Math.round((Date.now()-t0)/1000)+'s',1000)};
+  x.onload=()=>{clearInterval(tm);let d={};try{d=JSON.parse(x.responseText)}catch{}x.status<300?res(d):rej(new Error(d.detail||'Upload failed'))};
+  x.onerror=()=>{clearInterval(tm);rej(new Error('Network error'))};
+  x.send(fd)})}
+async function upload(files){
+  files=[...files].filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf');
+  if(!files.length)return toast('Only PDF files are supported');
+  drawer(false);
+  for(const f of files){
+    const li=card(f.name),st=li.querySelector('.st');
+    try{const d=await xhrUpload(f,li);li.classList.add('ok');st.textContent='✓ Indexed · '+d.chunks+' chunks';setTimeout(()=>li.remove(),4000)}
+    catch(e){li.classList.add('bad');st.textContent='✕ '+e.message+' (click to dismiss)';li.onclick=()=>li.remove()}
+    await loadDocs()}}
+$('#file').onchange=e=>{upload(e.target.files);e.target.value=''};
+let dragN=0;
+addEventListener('dragenter',e=>{e.preventDefault();dragN++;$('#overlay').style.display='grid'});
+addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;$('#overlay').style.display='none'}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dragN=0;$('#overlay').style.display='none';upload(e.dataTransfer.files)});
+
+async function ask(text){
+  text=(text||$('#q').value).trim();if(!text||busy)return;
+  if(!docs.length){toast('Upload a PDF first');return $('#file').click()}
+  if(!sel.size)return toast('Select at least one document');
+  if(!started){started=true;$('#msgs').innerHTML=''}
+  busy=true;$('#send').disabled=true;$('#q').value='';$('#q').style.height='auto';
+  add(esc(text),'u');
+  const t=add('<span class="typing"><span>●</span><span>●</span><span>●</span></span>','a');
+  try{
+    const r=await api('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,docs:[...sel]})});
+    t.innerHTML=md(r.answer)+(r.sources.length?`<div class="src">${r.sources.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:'')
+      +`<div class="meta"><span>${r.latency_s}s</span><span>${r.tool_calls} tool call${r.tool_calls==1?'':'s'}</span><button class="copy">Copy</button></div>`;
+    t.querySelector('.copy').onclick=e=>{navigator.clipboard.writeText(r.answer);e.target.textContent='Copied'};
+    usage(r.remaining)}
+  catch(e){t.remove();toast(e.message)}
+  busy=false;$('#send').disabled=false;$('#q').focus();$('#chat').scrollTop=1e9}
+$('#send').onclick=()=>ask();
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+$('#q').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'});
+bindUpload();
+loadDocs().catch(e=>toast(e.message));usage().catch(()=>{});
+</script></body></html>

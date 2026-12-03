@@ -1,0 +1,7 @@
+openai
+chromadb
+pypdf
+fastapi
+uvicorn
+python-dotenv
+python-multipart

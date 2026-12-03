@@ -1,0 +1,93 @@
+[
+  {
+    "question": "Green America was previously known as?",
+    "expected_source": "130725essentiaexhibits.pdf",
+    "expected_keyword": "Co-op America"
+  },
+  {
+    "question": "The number one complaint among Tempur-Pedic owners was",
+    "expected_source": "130725essentiaexhibits.pdf",
+    "expected_keyword": "Sleeping hot"
+  },
+  {
+    "question": "What material is used in Essentia's VOC-free fire retardant?",
+    "expected_source": "130725essentiaexhibits.pdf",
+    "expected_keyword": "Kevlar"
+  },
+  {
+    "question": "What does ILD stand for when measuring memory foam firmness?",
+    "expected_source": "130725essentiaexhibits.pdf",
+    "expected_keyword": "Indentation Load Deflection"
+  },
+  {
+    "question": "How many kilograms of desi cow dung are required to prepare 200 liters of Jeevamrut?",
+    "expected_source": "2_Days_Training_Module.pdf",
+    "expected_keyword": "10"
+  },
+  {
+    "question": "What is the definition of Whapasa in natural farming?",
+    "expected_source": "2_Days_Training_Module.pdf",
+    "expected_keyword": "50%"
+  },
+  {
+    "question": "In which year was the Two Days Training Module on Natural Farming published by NCONF?",
+    "expected_source": "2_Days_Training_Module.pdf",
+    "expected_keyword": "2022"
+  },
+  {
+    "question": "What is the monthly cow maintenance subsidy provided under Scheme 1 of Gujarat's Pagala for Natural Farming?",
+    "expected_source": "2_Days_Training_Module.pdf",
+    "expected_keyword": "900"
+  },
+  {
+    "question": "What is the working paper number of Bronwyn H. Hall's January 1993 UC Berkeley paper on Tobin's Q?",
+    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_keyword": "93-207"
+  },
+  {
+    "question": "Approximately how many U.S. industrial corporations are included in the panel dataset of Bronwyn Hall's study?",
+    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_keyword": "2500"
+  },
+  {
+    "question": "What annual depreciation rate was assumed to construct the R&D stock variable from past R&D expenditures?",
+    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_keyword": "15"
+  },
+  {
+    "question": "How is Tobin's Q defined in the introduction of Bronwyn H. Hall's paper?",
+    "expected_source": "BHH93 UCB WP93-207 value.pdf",
+    "expected_keyword": "market value and book value"
+  },
+  {
+    "question": "In which city and year was the AERA Annual Meeting held where Atweh, Bleicher, and Cooper presented their paper?",
+    "expected_source": "ED385438.pdf",
+    "expected_keyword": "1995"
+  },
+  {
+    "question": "What are the three components of Halliday's model used to analyze the context of a text in the Year 9 math classrooms?",
+    "expected_source": "ED385438.pdf",
+    "expected_keyword": "Tenor"
+  },
+  {
+    "question": "What was the name of the low socioeconomic girls' school observed in Stage One of the Social Context Project?",
+    "expected_source": "ED385438.pdf",
+    "expected_keyword": "Northside"
+  },
+  {
+    "question": "What is the required tractor power take-off (PTO) speed in rpm for operating the Fieldking fertilizer spreader?",
+    "expected_source": "fertilizer-spreader.pdf",
+    "expected_keyword": "540"
+  },
+  {
+    "question": "How many meters is the mandatory safety radius around the Fieldking fertilizer spreader during operation?",
+    "expected_source": "fertilizer-spreader.pdf",
+    "expected_keyword": "50"
+  },
+  {
+    "question": "Which two documents discuss agricultural fertilizers—one covering chemical-free natural farming inputs and the other covering mechanical granular spreading?",
+    "expected_source": "2_Days_Training_Module.pdf, fertilizer-spreader.pdf",
+    "expected_keyword": "fertilizer"
+  }
+]
+
