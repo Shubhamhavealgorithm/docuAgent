@@ -19,3 +19,5 @@ docs/originals/*
 .DS_Store
 .vscode/
 .idea/
+e2e_results.jsonl
+docs/originals/

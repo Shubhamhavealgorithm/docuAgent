@@ -97,6 +97,7 @@ def run_agent(question, ws="default", docs=None):
             n_tools += 1
             try:
                 args = json.loads(tc.function.arguments or "{}")
+                print("SEARCH:", tc.function.name, args)
                 out = TOOL_FUNCS[tc.function.name](**args, ws=ws, docs=docs)
                 if tc.function.name == "search_documents":
                     sources += [f'{h["source"]} p.{h["page"]}' for h in out]

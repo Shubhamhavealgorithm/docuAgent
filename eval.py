@@ -17,7 +17,7 @@ def main():
     start = int(sys.argv[sys.argv.index("--start") + 1]) if "--start" in sys.argv else 0
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
     cases = cases[start:start + limit] if limit else cases[start:]
-    hits = correct = 0
+    hits = correct = page_hits = page_n = 0
     lat = cost = 0.0
 
     for c in cases:
@@ -25,6 +25,12 @@ def main():
         retrieved = {m["source"] for m in res["metadatas"][0]}
         hit = c["expected_source"] in retrieved
         hits += hit
+        pages = {(m["source"], m["page"]) for m in res["metadatas"][0]}
+        exp = c.get("expected_page")
+        if exp is not None:
+            exp = [exp] if isinstance(exp, int) else exp
+            page_hits += any((c["expected_source"], p) in pages for p in exp)
+            page_n += 1
         line = f'{"HIT " if hit else "MISS"} {c["question"][:60]}'
         if e2e:
             r = run_agent(c["question"])
@@ -39,6 +45,8 @@ def main():
 
     n = len(cases)
     print(f"\nRetrieval hit@{K}: {hits}/{n} = {hits / n:.0%}")
+    if page_n:
+        print(f"Page-level hit@{K}: {page_hits}/{page_n} = {page_hits / page_n:.0%}")
     if e2e:
         print(f"Answer accuracy: {correct}/{n} = {correct / n:.0%}")
         print(f"Avg latency: {lat / n:.2f}s | Avg cost/query: ${cost / n:.5f}")

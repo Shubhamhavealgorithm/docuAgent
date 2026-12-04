@@ -1,0 +1,4 @@
+
+Answered 18/18
+Keyword accuracy: 17/18 = 94%
+Avg latency: 5.12s | Avg tokens: 2103

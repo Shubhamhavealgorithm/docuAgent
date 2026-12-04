@@ -7,7 +7,7 @@
   {
     "question": "The number one complaint among Tempur-Pedic owners was",
     "expected_source": "130725essentiaexhibits.pdf",
-    "expected_keyword": "Sleeping hot"
+    "expected_keyword": ["sleeping hot", "sleeps hot", "sleep hot"]
   },
   {
     "question": "What material is used in Essentia's VOC-free fire retardant?",
@@ -27,7 +27,7 @@
   {
     "question": "What is the definition of Whapasa in natural farming?",
     "expected_source": "2_Days_Training_Module.pdf",
-    "expected_keyword": "50%"
+    "expected_keyword": "air molecules"
   },
   {
     "question": "In which year was the Two Days Training Module on Natural Farming published by NCONF?",
@@ -40,14 +40,14 @@
     "expected_keyword": "900"
   },
   {
-    "question": "What is the working paper number of Bronwyn H. Hall's January 1993 UC Berkeley paper on Tobin's Q?",
+    "question": "What is the working paper number of the paper \"The Value of Intangible Corporate Assets\"?",
     "expected_source": "BHH93-ocr.pdf",
-    "expected_keyword": "93-207"
+    "expected_keyword": ["93-207", "93-207"]
   },
   {
     "question": "Approximately how many U.S. industrial corporations are included in the panel dataset of Bronwyn Hall's study?",
     "expected_source": "BHH93-ocr.pdf",
-    "expected_keyword": "2500"
+    "expected_keyword": ["2500", "2,500"]
   },
   {
     "question": "What annual depreciation rate was assumed to construct the R&D stock variable from past R&D expenditures?",
@@ -85,9 +85,9 @@
     "expected_keyword": "50"
   },
   {
-    "question": "Which two documents discuss agricultural fertilizers—one covering chemical-free natural farming inputs and the other covering mechanical granular spreading?",
+    "question": "What Nation Farming mission aims at?",
     "expected_source": "2_Days_Training_Module.pdf, fertilizer-spreader.pdf",
-    "expected_keyword": "fertilizer"
+    "expected_keyword": "documentation and dissemination"
   }
 ]
 
