@@ -23,17 +23,23 @@ python eval.py --e2e
 ```
 
 ## Results
-## Results
 
-Evaluated on an 18-question hand-written test set (`eval_set.json`) using Gemini free tier.
+Evaluated on an 18-question hand-written test set (`eval_set.json`) over 5 PDFs (153 pages, 490 chunks), using the Gemini free tier.
 
 | Metric | Value |
 |---|---|
-| Documents / chunks | 5 PDFs (153 pages) / 398 chunks |
-| Retrieval hit@4 | 72% (13/18) |
-| Answer accuracy | 61% (11/18) |
-| Avg latency | ~7.05s |
-| Avg cost per query | $0.00 (free tier) |
+| File-level hit@4 | 94% (17/18) |
+| Keyword-match accuracy | 94% (17/18) |
+| Avg latency | 5.1s (free tier, includes rate-limit retries) |
+| Avg tokens per query | ~2,100 |
+| Cost | $0 (free tier) |
 
+### Evaluation notes
+- Labels were reviewed against the source PDFs; N were corrected after manual review, and one multi-document question was replaced because the scoring supports a single expected file.
+- One scanned PDF had no text layer and was silently dropped by the first ingest. Adding OCR (ocrmypdf) and an ingestion warning fixed it.
+- Known answer miss: "The number one complaint among Tempur-Pedic owners was". The answer is in the index, but its chunk mixes several slide topics and ranks too low. File-level scoring cannot see this, since the right file is retrieved.
+- Known retrieval miss: "What Nation Farming mission aims at?". The raw question retrieves the wrong file, but the agent rewrites its search query and still answers correctly. The retrieval metric is therefore a proxy for what the agent sees.
+- Keyword matching is a rough metric. Short keywords can match by accident, and correct answers worded differently can fail.
+- OCR handles equations and tables poorly, so questions about those were avoided.
 ## UI
 ![DocuAgent](image.png)
